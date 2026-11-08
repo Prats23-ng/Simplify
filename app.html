@@ -393,6 +393,31 @@
     .brief-title{ font-size:26px; }
     .sd-headline{ font-size:21px; }
   }
+  /* ABOUT */
+  .ab{max-width:880px;margin:0 auto;padding:8px 0 48px;}
+  .ab-hero{border-radius:24px;padding:44px 40px;color:#fff;background:linear-gradient(120deg,#4F46E5,#7C3AED 55%,#EC4899);background-size:200% 200%;animation:abg 12s ease infinite;position:relative;overflow:hidden;}
+  @keyframes abg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+  .ab-hero h1{font:800 38px/1.1 Georgia,serif;margin:0 0 12px;letter-spacing:-.5px;}
+  .ab-hero p{font-size:17px;line-height:1.55;margin:0;max-width:560px;opacity:.95;}
+  .ab-emoji{position:absolute;right:28px;top:20px;font-size:64px;animation:abf 4s ease-in-out infinite;}
+  @keyframes abf{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+  .ab h2{font:800 22px Georgia,serif;margin:40px 0 14px;}
+  .ab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .ab-card{background:var(--surface);border:1px solid rgba(10,10,10,.08);border-radius:18px;padding:20px;transition:transform .2s,box-shadow .2s;}
+  .ab-card:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 10px 24px rgba(79,70,229,.12);}
+  .ab-card b{display:block;font-size:26px;margin-bottom:6px;}
+  .ab-card h3{margin:0 0 6px;font-size:15px;}
+  .ab-card p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted);}
+  .ab-founder{display:flex;gap:24px;align-items:flex-start;background:var(--surface);border:1px solid rgba(10,10,10,.08);border-radius:22px;padding:28px;}
+  .ab-av{flex:0 0 84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#4F46E5,#EC4899);color:#fff;display:flex;align-items:center;justify-content:center;font:800 34px Georgia,serif;}
+  .ab-founder p{font-size:15.5px;line-height:1.65;margin:0 0 12px;}
+  .ab-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .ab-tags span{background:#EEF0FF;color:var(--primary);font-weight:600;font-size:12.5px;padding:6px 12px;border-radius:999px;}
+  .ab-cta{margin-top:40px;text-align:center;background:#F5F3FF;border-radius:20px;padding:28px;}
+  .ab-cta button{margin-top:10px;background:var(--primary);color:#fff;border:0;border-radius:999px;padding:11px 22px;font:700 14px inherit;cursor:pointer;}
+  .ab-fine{margin-top:22px;font-size:12.5px;color:var(--muted);line-height:1.6;text-align:center;}
+  @media(max-width:640px){.ab-hero{padding:30px 22px}.ab-hero h1{font-size:28px}.ab-emoji{font-size:40px}.ab-founder{flex-direction:column}}
+  @media(prefers-reduced-motion:reduce){.ab-hero,.ab-emoji{animation:none}}
 </style>
 </head>
 <body>
@@ -438,6 +463,10 @@
       <button class="nav-item" data-view="settings" onclick="switchView('settings', this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009.2 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 005 15a1.65 1.65 0 00-1.51-1H3.5a2 2 0 110-4H3.5A1.65 1.65 0 005 9a1.65 1.65 0 00-.33-1.82l-.06-.06A2 2 0 117.44 4.3l.06.06A1.65 1.65 0 009.2 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09A1.65 1.65 0 0015 4.6a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09A1.65 1.65 0 0019.4 15z"/></svg>
         <span class="nav-label">Profile</span>
+      </button>
+      <button class="nav-item" data-view="about" onclick="switchView('about', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span class="nav-label">About</span>
       </button>
     </nav>
     <div class="sidebar-spacer"></div>
@@ -515,12 +544,50 @@
 
       <!-- THE WEEKLY VIEW -->
       <section class="view" id="view-weekly">
-        <div class="reading-col" style="max-width:760px"><div id="weekly-body"></div></div>
+        <div class="wk-page"><div id="weekly-body"></div></div>
       </section>
 
       <!-- LEARN VIEW -->
       <section class="view" id="view-learn">
-        <div class="wide-col"><div id="learn-body"></div></div>
+        <div class="wk-page"><div id="learn-body"></div></div>
+      </section>
+
+      <!-- ABOUT VIEW -->
+      <section class="view" id="view-about">
+        <div class="wk-page"><div class="ab">
+          <div class="ab-hero"><div class="ab-emoji">📰</div>
+            <h1>News, minus the headache.</h1>
+            <p>Simplify explains what happened, why it matters, and what the jargon means, in plain English. No doomscrolling degree required.</p>
+          </div>
+
+          <h2>Why this exists</h2>
+          <div class="ab-grid">
+            <div class="ab-card"><b>😵</b><h3>The problem</h3><p>Newspapers assume you already know the backstory. Most of us do not, and nobody wants to admit it.</p></div>
+            <div class="ab-card"><b>🧠</b><h3>The fix</h3><p>Short stories, the jargon explained on the spot, and a Learn section that builds your understanding one concept at a time.</p></div>
+            <div class="ab-card"><b>🔥</b><h3>The hook</h3><p>Streaks and points, because small daily habits beat one heroic weekend of catching up.</p></div>
+          </div>
+
+          <h2>How it works (no magic, no secrets)</h2>
+          <div class="ab-grid">
+            <div class="ab-card"><b>🤖</b><h3>AI drafts</h3><p>AI helps draft the explainers and The Weekly. We say so, every time.</p></div>
+            <div class="ab-card"><b>🧑‍💻</b><h3>Humans check</h3><p>A person reviews and edits before The Weekly goes live.</p></div>
+            <div class="ab-card"><b>🔗</b><h3>Sources shown</h3><p>Check our work. Links to the original reporting sit at the bottom of each piece.</p></div>
+          </div>
+
+          <h2>Who is behind it</h2>
+          <div class="ab-founder">
+            <div class="ab-av">S</div>
+            <div>
+              <p><b>Hi, I'm Siddhartha.</b> I live in Mumbai, hold an MBA from IIM Vizag, and spend my days as a data and AI consultant, building things like GenAI tools, data pipelines and dashboards for large businesses.</p>
+              <p>I built Simplify because I kept opening the news, hitting a word like "repo rate" or "lock-up period", nodding confidently, and understanding nothing. If I felt that way with an MBA and a laptop full of dashboards, a lot of people do.</p>
+              <p>Simplify is my side project, built after hours between client calls. When I'm not building it, I'm cooking, working out, or reading about markets.</p>
+              <div class="ab-tags"><span>Mumbai</span><span>IIM Vizag MBA</span><span>Data &amp; AI</span><span>Markets nerd</span><span>Amateur chef</span></div>
+            </div>
+          </div>
+
+          <div class="ab-cta"><b>Spot a mistake? Want a topic explained?</b><br><span style="color:var(--muted);font-size:14px">Tell me. I read all of it.</span><br><button onclick="openFeedback()">Send feedback</button></div>
+          <div class="ab-fine">Simplify is a beta. Stories in this version may be samples, and nothing here is investment advice. <a href="privacy.html" style="color:var(--primary);font-weight:600">Privacy</a> · <a href="terms.html" style="color:var(--primary);font-weight:600">Terms</a></div>
+        </div></div>
       </section>
 
       <!-- MARKETS VIEW -->
