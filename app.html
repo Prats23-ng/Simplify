@@ -409,7 +409,11 @@
   .ab-card h3{margin:0 0 6px;font-size:15px;}
   .ab-card p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted);}
   .ab-founder{display:flex;gap:24px;align-items:flex-start;background:var(--surface);border:1px solid rgba(10,10,10,.08);border-radius:22px;padding:28px;}
-  .ab-av{flex:0 0 84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#4F46E5,#EC4899);color:#fff;display:flex;align-items:center;justify-content:center;font:800 34px Georgia,serif;}
+  .ab-av{overflow:hidden;flex:0 0 96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#4F46E5,#EC4899);color:#fff;display:flex;align-items:center;justify-content:center;font:800 34px Georgia,serif;}
+  .ab-av img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ab-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+  .ab-links a{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(10,10,10,.12);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none;transition:background .15s,color .15s;}
+  .ab-links a:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
   .ab-founder p{font-size:15.5px;line-height:1.65;margin:0 0 12px;}
   .ab-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
   .ab-tags span{background:#EEF0FF;color:var(--primary);font-weight:600;font-size:12.5px;padding:6px 12px;border-radius:999px;}
@@ -576,12 +580,13 @@
 
           <h2>Who is behind it</h2>
           <div class="ab-founder">
-            <div class="ab-av">P</div>
+            <div class="ab-av"><img src="pratham.jpg" alt="Pratham" onerror="this.parentNode.textContent='P'"></div>
             <div>
-              <p><b>Hi, I'm Pratham.</b> I'm from Mumbai, and I'm currently doing my MBA at IMT Ghaziabad. Before that, I spent two years in risk advisory at KPMG, working with brokers, exchanges, regulators and banks. So yes, I got paid (well, I used to) to read the fine print nobody else wants to.</p>
-              <p>I built Simplify because every time I opened the news, I hit a wall of jargon. If a story about a repo rate cut or a lock-up period made me reach for a second tab, I figured it probably wasn't working for everyone else either. News shouldn't need a glossary and a prayer.</p>
-              <p>Simplify is my side project, built between classes, case competitions and club work. When I'm not tinkering with it, I'm probably deep in market data, on a football pitch, or chasing the next thing to build. If something confuses you, tell me. That's the whole point.</p>
+              <p><b>Hi, I'm Pratham.</b> Mumbai kid, MBA student at IMT Ghaziabad, and before b-school I spent two years at KPMG working with brokers, exchanges, regulators and banks. That meant reading the fine print nobody else wanted to, and working out not just the facts but how they would affect my clients.</p>
+              <p>That job taught me something simple: the facts are rarely the hard part, understanding the implications is. Even now, it takes me multiple tabs, AI and a few different sources to really understand one article. If it happens to me, it is probably happening to everyone. The goal is to not just read the lines, but to read between them and get the bigger picture. Understanding the news shouldn't feel like homework.</p>
+              <p>So I built Simplify, between classes, case competitions and club work. When I'm not tinkering with it, I'm deep in market data, on a football pitch, or plotting the next thing to build. Confused by something? Tell me. That's the whole point.</p>
               <div class="ab-tags"><span>Mumbai</span><span>IMT Ghaziabad MBA</span><span>Ex-KPMG Risk Advisory</span><span>Markets nerd</span><span>Football</span></div>
+              <div class="ab-links"><a href="mailto:prathamprabhani22@gmail.com">✉️ Email me</a><a href="https://www.linkedin.com/in/pratham-prabhani-profile/" target="_blank" rel="noopener">💼 LinkedIn</a></div>
             </div>
           </div>
 
