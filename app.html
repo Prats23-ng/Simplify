@@ -211,6 +211,13 @@
   .sd-section-text{ font-size:16px; line-height:1.75; color:#1F2937; }
   .sd-bg{ font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--primary); background:var(--primary-soft); padding:2px 7px; border-radius:5px; margin-right:4px; }
 
+  .ha-ship{animation:haShip 5s ease-in-out infinite alternate}
+  @keyframes haShip{from{transform:translateX(-50px)}to{transform:translateX(70px)}}
+  .ha-rain{animation:haRain 1s linear infinite}.ha-rain.r2{animation-delay:.3s}.ha-rain.r3{animation-delay:.6s}
+  @keyframes haRain{from{transform:translateY(-6px);opacity:0}30%{opacity:1}to{transform:translateY(40px);opacity:0}}
+  @keyframes haSeesaw{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+  @keyframes haNeedleUp{from{transform:rotate(-70deg)}to{transform:rotate(55deg)}}
+  @keyframes haNeedleDn{from{transform:rotate(70deg)}to{transform:rotate(-55deg)}}
   .ha-bar{transform-box:fill-box;transform-origin:bottom;animation:haGrow 2.4s ease-in-out infinite alternate}
   .ha-bar:nth-child(2){animation-delay:.3s}.ha-bar:nth-child(3){animation-delay:.6s}.ha-bar:nth-child(4){animation-delay:.9s}
   @keyframes haGrow{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
@@ -1223,21 +1230,60 @@ function findStory(id){ return STORY_BANK.find(s=>s.id===id); }
 
 
 const ART_PAL = { Markets:['#4F46E5','#7C3AED'], Policy:['#0EA5E9','#4F46E5'], Business:['#0F766E','#4F46E5'], Finance:['#4338CA','#0EA5E9'], Global:['#1D4ED8','#06B6D4'], Economy:['#7C3AED','#DB2777'], Technology:['#4F46E5','#06B6D4'], Rates:['#4338CA','#0EA5E9'] };
-const ART_ICON = {
-  Markets:'<g fill="#fff" fill-opacity=".25"><rect class="ha-bar" x="560" y="105" width="30" height="60" rx="6"/><rect class="ha-bar" x="610" y="80" width="30" height="85" rx="6"/><rect class="ha-bar" x="660" y="95" width="30" height="70" rx="6"/><rect class="ha-bar" x="710" y="55" width="30" height="110" rx="6"/></g><path class="ha-draw" d="M552 120 L605 82 L655 100 L722 46 L768 62" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
-  Business:'<g fill="#fff" fill-opacity=".25"><rect class="ha-bar" x="570" y="110" width="34" height="55" rx="6"/><rect class="ha-bar" x="620" y="85" width="34" height="80" rx="6"/><rect class="ha-bar" x="670" y="60" width="34" height="105" rx="6"/></g><path class="ha-draw" d="M565 95 L625 62 L690 38" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="5" stroke-linecap="round"/><circle class="ha-pulse" cx="690" cy="38" r="8" fill="#fff"/>',
-  Policy:'<g fill="#fff" fill-opacity=".25"><path d="M560 70 L650 28 L740 70z"/><rect x="574" y="82" width="22" height="66" rx="3"/><rect x="618" y="82" width="22" height="66" rx="3"/><rect x="662" y="82" width="22" height="66" rx="3"/><rect x="706" y="82" width="22" height="66" rx="3"/><rect x="560" y="154" width="180" height="12" rx="4"/></g><g fill="#fff"><circle class="ha-pulse" cx="650" cy="58" r="9"/></g><path class="ha-flow" d="M470 120 H550" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/><path class="ha-flow" d="M750 120 H820" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>',
-  Finance:'<g fill="#fff" fill-opacity=".25"><path d="M560 70 L650 28 L740 70z"/><rect x="574" y="82" width="22" height="66" rx="3"/><rect x="618" y="82" width="22" height="66" rx="3"/><rect x="662" y="82" width="22" height="66" rx="3"/><rect x="706" y="82" width="22" height="66" rx="3"/><rect x="560" y="154" width="180" height="12" rx="4"/></g><g class="ha-float" fill="#fff" fill-opacity=".9"><circle cx="500" cy="110" r="16"/></g><g class="ha-float d2" fill="#fff" fill-opacity=".9"><circle cx="790" cy="100" r="13"/></g><circle class="ha-pulse" cx="650" cy="58" r="9" fill="#fff"/>',
-  Global:'<g class="ha-spin"><g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4"><circle cx="650" cy="95" r="68"/><ellipse cx="650" cy="95" rx="30" ry="68"/><path d="M582 95 H718 M592 62 H708 M592 128 H708"/></g></g><circle class="ha-pulse" cx="610" cy="70" r="6" fill="#fff"/><circle class="ha-pulse" cx="690" cy="115" r="6" fill="#fff" style="animation-delay:.7s"/><circle class="ha-pulse" cx="655" cy="140" r="6" fill="#fff" style="animation-delay:1.3s"/>',
-  Economy:'<g fill="#fff" fill-opacity=".2"><circle class="ha-float" cx="600" cy="120" r="38"/><circle class="ha-float d2" cx="672" cy="96" r="46"/><circle class="ha-float d3" cx="728" cy="140" r="28"/></g><g fill="#fff" fill-opacity=".9" font-family="Inter,Arial,sans-serif" font-weight="800" text-anchor="middle"><text class="ha-float d2" x="672" y="112" font-size="40">\u20B9</text><text class="ha-float" x="600" y="134" font-size="30">\u20B9</text></g>',
-  Technology:'<g fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"><rect x="600" y="52" width="100" height="100" rx="14"/><rect class="ha-pulse" x="628" y="80" width="44" height="44" rx="6" fill="#fff" fill-opacity=".3"/><path class="ha-flow" d="M620 52v-18M650 52v-18M680 52v-18M620 152v18M650 152v18M680 152v18M600 72h-18M600 102h-18M600 132h-18M700 72h18M700 102h18M700 132h18"/></g>',
-  Rates:'<g fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"><path d="M575 150 A75 75 0 0 1 725 150"/></g><g class="ha-needle" style="transform-origin:650px 150px;transform-box:view-box;animation:haNeedle 4s ease-in-out infinite alternate"><path d="M650 150 L690 95" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g><circle cx="650" cy="150" r="9" fill="#fff"/><g fill="#fff" fill-opacity=".9" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="34"><text class="ha-float" x="515" y="95">%</text><text class="ha-float d2" x="770" y="85">\u20B9</text></g><style>@keyframes haNeedle{from{transform:rotate(-55deg)}to{transform:rotate(35deg)}}</style>'
-};
-function storyArt(cat, hl){
-  if(/\b(rate|repo|rbi|interest|inflation|emi|loan)s?\b/i.test(hl||'')) cat = 'Rates';
-  const p = ART_PAL[cat] || ART_PAL.Finance, ic = ART_ICON[cat] || ART_ICON.Business;
-  return '<svg viewBox="0 0 800 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(cat) + ' illustration"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + p[0] + '"/><stop offset="1" stop-color="' + p[1] + '"/></linearGradient></defs><rect width="800" height="190" fill="url(#sg)"/><circle cx="90" cy="40" r="120" fill="#fff" fill-opacity=".07"/><circle cx="330" cy="200" r="110" fill="#fff" fill-opacity=".06"/>' + ic + '</svg>';
+/* ---- story-specific animated scenes ---- */
+const SCENE_RULES = [
+  ['tax',    /\b(budget|tax|gst|duty|itr|income tax|subsid|fiscal|deficit)\b/i],
+  ['rupee',  /\b(rupee|dollar|forex|currency|exchange rate|usd|inr)\b/i],
+  ['oil',    /\b(crude|oil|petrol|diesel|fuel|opec|brent|lng|gas prices?)\b/i],
+  ['gold',  /\b(gold|silver|bullion)\b/i],
+  ['rate',   /\b(repo|policy rate|interest rate|rate cut|rate hike|rates?|mpc|emi|loan rate|lending rate)\b/i],
+  ['inflation', /\b(inflation|cpi|wpi|prices?|price rise|cost of living|food prices)\b/i],
+  ['trade',  /\b(exports?|imports?|tariffs?|trade|shipping|supply chain|ports?)\b/i],
+  ['farm',   /\b(monsoon|crops?|kharif|rabi|farm\w*|agri\w*|rains?|msp|fertili[sz]ers?)\b/i],
+  ['jobs',   /\b(jobs?|employment|unemployment|hiring|layoffs?|workforce|wages?)\b/i],
+  ['stocks', /\b(sensex|nifty|stocks?|shares?|equity|market|ipo|mutual fund|sip|fii|fpi)\b/i],
+  ['tech',   /\b(ai|chip|semiconductor|tech|digital|upi|startup|software|data)\b/i],
+  ['bank',   /\b(bank|rbi|npa|credit|nbfc|deposit|insurance|sebi|regulat)/i],
+  ['globe',  /\b(global|us |u\.s\.|china|fed|war|geopolit|europe|imf|world bank|g20)\b/i]
+];
+const DOWN_RE = /\b(fall|falls|fell|falling|drop|drops|dropped|cut|cuts|slash|slashed|decline|declines|slump|plunge|plunges|lower|ease|eases|eased|down|dip|dips|weak|weaken|sink|slide|loss|losses)\b/i;
+const UP_RE = /\b(rise|rises|rose|rising|hike|hikes|jump|jumps|surge|surges|gain|gains|record|high|climb|climbs|raise|raises|soar|soars|up|strong|boost|growth|grow|grows)\b/i;
+function sceneDir(t){ const d = (t.match(DOWN_RE)||[]).length, u = (t.match(UP_RE)||[]).length; return d > u ? 'down' : 'up'; }
+function sceneFigure(t){
+  const m = t.match(/(?:₹|Rs\.?\s?|\$)\s?[\d,]+(?:\.\d+)?\s?(?:lakh crore|crore|lakh|trillion|billion|bn|mn|million|per barrel)?|\d+(?:\.\d+)?\s?(?:%|per cent|percent|bps|basis points)/i);
+  return m ? m[0].replace(/per cent|percent/i,'%').replace(/\s+%/,'%').trim() : '';
 }
+const SC = {
+  rate: d => `<path d="M575 150 A75 75 0 0 1 725 150" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="6" stroke-linecap="round"/><g style="transform-origin:650px 150px;transform-box:view-box;animation:${d==='up'?'haNeedleUp':'haNeedleDn'} 3.5s ease-in-out infinite alternate"><path d="M650 150 L650 88" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g><circle cx="650" cy="150" r="9" fill="#fff"/><g fill="#fff" fill-opacity=".9" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="34"><text class="ha-float" x="520" y="100">%</text><text class="ha-float d2" x="760" y="90">₹</text></g><path class="ha-draw" d="M520 168 H780" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>`,
+  stocks: d => `<g fill="#fff" fill-opacity=".25"><rect class="ha-bar" x="560" y="105" width="30" height="60" rx="6"/><rect class="ha-bar" x="610" y="80" width="30" height="85" rx="6"/><rect class="ha-bar" x="660" y="95" width="30" height="70" rx="6"/><rect class="ha-bar" x="710" y="55" width="30" height="110" rx="6"/></g><path class="ha-draw" d="${d==='up'?'M552 130 L605 96 L655 108 L722 54 L772 40':'M552 40 L605 66 L655 54 L722 112 L772 138'}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle class="ha-pulse" cx="772" cy="${d==='up'?40:138}" r="8" fill="#fff"/>`,
+  inflation: d => `<g fill="#fff" fill-opacity=".9" font-family="Inter,Arial,sans-serif" font-weight="800" text-anchor="middle"><g class="ha-float"><rect x="560" y="70" width="64" height="40" rx="8" fill="#fff" fill-opacity=".22"/><text x="592" y="98" font-size="24">₹50</text></g><g class="ha-float d2"><rect x="640" y="50" width="76" height="44" rx="8" fill="#fff" fill-opacity=".22"/><text x="678" y="82" font-size="26">₹80</text></g><g class="ha-float d3"><rect x="700" y="104" width="84" height="46" rx="8" fill="#fff" fill-opacity=".22"/><text x="742" y="137" font-size="28">₹120</text></g></g><path class="ha-draw" d="M550 160 L640 135 L720 145 L810 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+  oil: d => `<path class="ha-pulse" d="M650 30 C650 30 600 90 600 120 A50 50 0 0 0 700 120 C700 90 650 30 650 30z" fill="#fff" fill-opacity=".85"/><g fill="#fff" fill-opacity=".25"><rect class="ha-bar" x="730" y="95" width="26" height="70" rx="5"/><rect class="ha-bar" x="768" y="75" width="26" height="90" rx="5"/><rect class="ha-bar" x="530" y="110" width="26" height="55" rx="5"/></g>`,
+  gold: d => `<g fill="#fff" fill-opacity=".85"><ellipse class="ha-float" cx="650" cy="140" rx="48" ry="14"/><ellipse class="ha-float d2" cx="650" cy="116" rx="48" ry="14" fill-opacity=".65"/><ellipse class="ha-float d3" cx="650" cy="92" rx="48" ry="14" fill-opacity=".45"/></g><path class="ha-pulse" d="M720 50 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#fff"/><path class="ha-pulse" d="M570 70 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#fff" style="animation-delay:.8s"/>`,
+  rupee: d => `<g style="transform-origin:650px 120px;transform-box:view-box;animation:haSeesaw 3.2s ease-in-out infinite alternate"><rect x="560" y="116" width="180" height="8" rx="4" fill="#fff" fill-opacity=".8"/><circle cx="578" cy="92" r="26" fill="#fff" fill-opacity=".9"/><text x="578" y="102" font-size="28" font-weight="800" text-anchor="middle" fill="#4F46E5" font-family="Inter,Arial,sans-serif">₹</text><circle cx="722" cy="92" r="26" fill="#fff" fill-opacity=".6"/><text x="722" y="102" font-size="28" font-weight="800" text-anchor="middle" fill="#4F46E5" font-family="Inter,Arial,sans-serif">$</text></g><path d="M650 124 L630 168 H670z" fill="#fff" fill-opacity=".6"/>`,
+  tax: d => `<g><rect x="590" y="30" width="120" height="140" rx="12" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".8" stroke-width="4"/><path class="ha-draw" d="M612 66 H688 M612 92 H688 M612 118 H660" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g><circle class="ha-float" cx="740" cy="70" r="20" fill="#fff" fill-opacity=".85"/><circle class="ha-float d2" cx="548" cy="110" r="16" fill="#fff" fill-opacity=".7"/><text class="ha-float d2" x="740" y="79" font-size="22" font-weight="800" text-anchor="middle" fill="#4F46E5" font-family="Inter,Arial,sans-serif">%</text>`,
+  trade: d => `<path class="ha-flow" d="M470 150 Q560 135 650 150 T830 150" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4"/><g class="ha-ship"><path d="M580 112 H720 L700 140 H600z" fill="#fff" fill-opacity=".9"/><rect x="610" y="86" width="26" height="26" fill="#fff" fill-opacity=".55"/><rect x="640" y="76" width="26" height="36" fill="#fff" fill-opacity=".4"/><rect x="670" y="92" width="26" height="20" fill="#fff" fill-opacity=".55"/></g>`,
+  farm: d => `<circle class="ha-pulse" cx="720" cy="52" r="22" fill="#fff" fill-opacity=".9"/><g fill="#fff" fill-opacity=".35"><ellipse cx="600" cy="62" rx="50" ry="20"/><ellipse cx="640" cy="52" rx="42" ry="22"/></g><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path class="ha-rain" d="M590 92 v14"/><path class="ha-rain r2" d="M615 92 v14"/><path class="ha-rain r3" d="M640 92 v14"/><path class="ha-rain r2" d="M662 92 v14"/></g><g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round"><path class="ha-draw" d="M600 170 V140 M600 150 q-18 -4 -22 -22 M600 150 q18 -4 22 -22 M660 170 V132 M660 144 q-20 -4 -24 -24 M660 144 q20 -4 24 -24"/></g>`,
+  jobs: d => `<g fill="#fff"><g class="ha-float"><circle cx="590" cy="82" r="14" fill-opacity=".9"/><path d="M566 140 a24 28 0 0 1 48 0z" fill-opacity=".9"/></g><g class="ha-float d2"><circle cx="650" cy="66" r="16"/><path d="M622 136 a28 32 0 0 1 56 0z"/></g><g class="ha-float d3"><circle cx="712" cy="82" r="14" fill-opacity=".7"/><path d="M688 140 a24 28 0 0 1 48 0z" fill-opacity=".7"/></g></g><path class="ha-draw" d="M550 160 H780" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>`,
+  tech: d => `<g fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"><rect x="600" y="52" width="100" height="100" rx="14"/><rect class="ha-pulse" x="628" y="80" width="44" height="44" rx="6" fill="#fff" fill-opacity=".3"/><path class="ha-flow" d="M620 52v-18M650 52v-18M680 52v-18M620 152v18M650 152v18M680 152v18M600 72h-18M600 102h-18M600 132h-18M700 72h18M700 102h18M700 132h18"/></g>`,
+  bank: d => `<g fill="#fff" fill-opacity=".25"><path d="M560 70 L650 28 L740 70z"/><rect x="574" y="82" width="22" height="66" rx="3"/><rect x="618" y="82" width="22" height="66" rx="3"/><rect x="662" y="82" width="22" height="66" rx="3"/><rect x="706" y="82" width="22" height="66" rx="3"/><rect x="560" y="154" width="180" height="12" rx="4"/></g><circle class="ha-pulse" cx="650" cy="58" r="9" fill="#fff"/><g class="ha-float" fill="#fff" fill-opacity=".9"><circle cx="500" cy="110" r="16"/></g><g class="ha-float d2" fill="#fff" fill-opacity=".9"><circle cx="790" cy="100" r="13"/></g>`,
+  globe: d => `<g class="ha-spin"><g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4"><circle cx="650" cy="95" r="68"/><ellipse cx="650" cy="95" rx="30" ry="68"/><path d="M582 95 H718 M592 62 H708 M592 128 H708"/></g></g><circle class="ha-pulse" cx="610" cy="70" r="6" fill="#fff"/><circle class="ha-pulse" cx="690" cy="115" r="6" fill="#fff" style="animation-delay:.7s"/>`
+};
+function storyArt(s){
+  const cat = s.category;
+  const text = [s.headline, s.dek, s.summary, s.whatHappened].filter(Boolean).join(' . ');
+  const head = [s.headline, s.dek].filter(Boolean).join(' . ');
+  let kind = null;
+  for (const [k, re] of SCENE_RULES){ if (re.test(head)) { kind = k; break; } }
+  if (!kind) for (const [k, re] of SCENE_RULES){ if (re.test(text)) { kind = k; break; } }
+  if (!kind) kind = ({Markets:'stocks', Business:'stocks', Policy:'bank', Finance:'bank', Global:'globe', Economy:'inflation', Technology:'tech'})[cat] || 'stocks';
+  const d = sceneDir(head || text);
+  const fig = sceneFigure(head) || sceneFigure(text);
+  const p = ART_PAL[cat] || ART_PAL.Finance;
+  const arrow = (kind==='rate'||kind==='stocks'||kind==='inflation'||kind==='oil'||kind==='gold'||kind==='rupee'||kind==='jobs') ? (d==='up' ? '▲ ' : '▼ ') : '';
+  const label = fig ? `<g font-family="Inter,Arial,sans-serif" font-weight="800" fill="#fff"><text x="48" y="112" font-size="${fig.length>9?40:54}" fill-opacity=".95">${esc(arrow + fig)}</text><rect x="48" y="126" width="64" height="5" rx="2.5" fill="#fff" fill-opacity=".6"/></g>` : '';
+  return '<svg viewBox="0 0 800 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(kind) + ' illustration"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + p[0] + '"/><stop offset="1" stop-color="' + p[1] + '"/></linearGradient></defs><rect width="800" height="190" fill="url(#sg)"/><circle cx="90" cy="40" r="120" fill="#fff" fill-opacity=".07"/><circle cx="330" cy="200" r="110" fill="#fff" fill-opacity=".06"/>' + SC[kind](d) + label + '</svg>';
+}
+
 function rich(t){ return esc(t).replace(/General background:/g, '<span class="sd-bg">Background</span>'); }
 
 function openStory(id, refresh){
@@ -1269,7 +1315,7 @@ function openStory(id, refresh){
       </button>
     </div>
     <div class="sd-body">
-      <div class="sd-hero">${storyArt(s.category, s.headline)}</div>
+      <div class="sd-hero">${storyArt(s)}</div>
       <span class="sd-tag">${esc(s.category)}</span>
       <div class="sd-headline">${esc(tr(s,'headline'))}</div>
       <div class="sd-meta">
