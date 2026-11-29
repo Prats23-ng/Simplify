@@ -85,12 +85,12 @@ const PROMPT = [
   '- Facts about the event must come only from the headline and snippet. Never invent numbers, names, quotes or dates.',
   '- Give real depth: explain HOW and WHY in plain words (for example how a rate move reaches loans, savings, prices or jobs). Sentences about this wider picture may use well-established general knowledge, but each must start with "General background:" and must contain no specific figures, names or dates that are not in the headline or snippet.',
   '- Never write "the source does not say". If the snippet is thin, fill the gap with labelled general background and keep it short.',
-  '- The summary is a 4-5 sentence overview of the whole story for someone who reads nothing else. The four sections below it add detail and must not simply repeat the summary.',
+  '- The summary is a fuller 7-9 sentence overview (about 900-1200 chars) of the whole story and its wider context, for someone who reads nothing else. The four sections below it add detail and must not simply repeat the summary.',
   '- Write in English even if the source is in another language.',
   '- Plain words, no jargon without a short explanation. No investment, tax or legal advice. Do not tell anyone to buy or sell.',
   '- Do not copy sentences from the snippet; paraphrase.',
   'Return ONLY JSON with these keys: headline (max 90 chars, plain), dek (one sentence, max 160 chars), category (one of: ' + CATEGORIES.join(', ') + '),',
-  'tags (1-3 of: ' + TAGS.join(', ') + '), summary (4-5 sentences, 400-650 chars), whatHappened (3-5 sentences, max 800 chars), why (3-5 sentences, max 800 chars), matters (3-5 sentences, max 800 chars), next (3-4 sentences, max 700 chars),',
+  'tags (1-3 of: ' + TAGS.join(', ') + '), summary (7-9 sentences, 900-1200 chars), whatHappened (3-5 sentences, max 800 chars), why (3-5 sentences, max 800 chars), matters (3-5 sentences, max 800 chars), next (3-4 sentences, max 700 chars),',
   'affected (3-5 short groups of people or sectors), concepts (0-3 of: ' + CONCEPTS.join(', ') + '; only if truly relevant), skip (true if the item is not business, economy, markets, policy or technology news).',
 ].join('\n');
 
