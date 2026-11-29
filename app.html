@@ -193,7 +193,7 @@
   #story-overlay.active{ display:flex; animation:overlayIn .18s ease; }
   @keyframes overlayIn{ from{opacity:0;} to{opacity:1;} }
   #story-panel{
-    background:var(--surface); border-radius:22px; width:100%; max-width:720px; max-height:calc(100vh - 80px);
+    background:var(--surface); border-radius:22px; width:100%; max-width:1040px; max-height:calc(100vh - 80px);
     overflow-y:auto; box-shadow:0 30px 90px -20px rgba(10,10,10,0.35); animation:panelIn .25s cubic-bezier(.2,.9,.3,1);
   }
   @keyframes panelIn{ from{opacity:0; transform:translateY(16px) scale(.98);} to{opacity:1; transform:translateY(0) scale(1);} }
@@ -201,14 +201,22 @@
   .sd-head-left{ display:flex; align-items:center; gap:10px; }
   .sd-close{ width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--muted); background:var(--sidebar); }
   .sd-close:hover{ color:var(--ink); }
-  .sd-body{ padding:8px 30px 36px; }
+  .sd-body{ padding:0 48px 44px; }
   .sd-tag{ display:inline-flex; font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--primary); background:var(--primary-soft); padding:4px 10px; border-radius:6px; margin:18px 0 14px; }
-  .sd-headline{ font-size:26px; font-weight:800; line-height:1.28; margin-bottom:10px; }
+  .sd-headline{ font-size:34px; font-weight:800; line-height:1.2; letter-spacing:-.01em; margin-bottom:12px; max-width:880px; }
   .sd-meta{ font-size:12.5px; color:var(--muted); font-weight:600; margin-bottom:26px; display:flex; gap:14px; align-items:center; }
   .sd-section{ margin-bottom:26px; }
   .sd-section-label{ font-size:11.5px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; display:flex; align-items:center; gap:7px; }
   .sd-section-label svg{ width:14px; height:14px; }
-  .sd-section-text{ font-size:15px; line-height:1.68; color:#1F2937; }
+  .sd-section-text{ font-size:16px; line-height:1.75; color:#1F2937; }
+  .sd-bg{ font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--primary); background:var(--primary-soft); padding:2px 7px; border-radius:5px; margin-right:4px; }
+  .sd-hero{ margin:0 -48px 4px; height:190px; position:relative; overflow:hidden; }
+  .sd-hero svg{ display:block; width:100%; height:100%; }
+  .sd-summary{ background:var(--primary-soft); border-left:4px solid var(--primary); border-radius:14px; padding:20px 24px; margin:0 0 28px; }
+  .sd-summary-label{ font-size:11.5px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+  .sd-summary-text{ font-size:17.5px; line-height:1.7; color:#111827; font-weight:500; }
+  .sd-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:28px; }
+  .sd-grid .sd-section{ margin:0; background:var(--sidebar); border:1px solid var(--border); border-radius:16px; padding:20px 22px; }
   .sd-affected-grid{ display:flex; flex-wrap:wrap; gap:8px; }
   .sd-affected-pill{ font-size:12.5px; font-weight:600; background:var(--sidebar); border:1px solid var(--border); padding:6px 12px; border-radius:999px; color:#374151; }
   .sd-connection{
@@ -378,7 +386,10 @@
     .reading-col, .wide-col{ max-width:100%; }
 
     .story{ padding:18px 18px; }
-    .sd-body{ padding:8px 18px 30px; }
+    .sd-body{ padding:0 18px 30px; }
+    .sd-hero{ margin:0 -18px 4px; height:120px; }
+    .sd-grid{ grid-template-columns:1fr; }
+    .sd-summary-text{ font-size:16px; }
 
     /* Story deep-dive becomes a full-screen sheet, not a centered card */
     #story-overlay{ padding:0; align-items:stretch; }
@@ -1194,6 +1205,23 @@ function setLang(l){
 
 function findStory(id){ return STORY_BANK.find(s=>s.id===id); }
 
+
+const ART_PAL = { Markets:['#4F46E5','#7C3AED'], Policy:['#0EA5E9','#4F46E5'], Business:['#0F766E','#4F46E5'], Finance:['#4338CA','#0EA5E9'], Global:['#1D4ED8','#06B6D4'], Economy:['#7C3AED','#DB2777'], Technology:['#4F46E5','#06B6D4'] };
+const ART_ICON = {
+  Markets:'<g fill="#fff" fill-opacity=".22"><rect x="560" y="105" width="30" height="60" rx="6"/><rect x="610" y="80" width="30" height="85" rx="6"/><rect x="660" y="95" width="30" height="70" rx="6"/><rect x="710" y="55" width="30" height="110" rx="6"/></g><path d="M552 120 L605 82 L655 100 L722 46 L768 62" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  Business:'<g fill="#fff" fill-opacity=".22"><rect x="570" y="110" width="34" height="55" rx="6"/><rect x="620" y="85" width="34" height="80" rx="6"/><rect x="670" y="60" width="34" height="105" rx="6"/></g><path d="M565 95 L625 62 L690 38" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/><circle cx="690" cy="38" r="7" fill="#fff" fill-opacity=".9"/>',
+  Policy:'<g fill="#fff" fill-opacity=".22"><path d="M560 70 L650 28 L740 70z"/><rect x="574" y="82" width="22" height="66" rx="3"/><rect x="618" y="82" width="22" height="66" rx="3"/><rect x="662" y="82" width="22" height="66" rx="3"/><rect x="706" y="82" width="22" height="66" rx="3"/><rect x="560" y="154" width="180" height="12" rx="4"/></g>',
+  Finance:'<g fill="#fff" fill-opacity=".22"><path d="M560 70 L650 28 L740 70z"/><rect x="574" y="82" width="22" height="66" rx="3"/><rect x="618" y="82" width="22" height="66" rx="3"/><rect x="662" y="82" width="22" height="66" rx="3"/><rect x="706" y="82" width="22" height="66" rx="3"/><rect x="560" y="154" width="180" height="12" rx="4"/></g><circle cx="650" cy="62" r="11" fill="#fff" fill-opacity=".7"/>',
+  Global:'<g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4"><circle cx="650" cy="95" r="68"/><ellipse cx="650" cy="95" rx="30" ry="68"/><path d="M582 95 H718 M592 62 H708 M592 128 H708"/></g>',
+  Economy:'<g fill="#fff" fill-opacity=".2"><circle cx="600" cy="120" r="38"/><circle cx="672" cy="96" r="46"/><circle cx="728" cy="140" r="28"/></g><g fill="#fff" fill-opacity=".85" font-family="Inter,Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="672" y="112" font-size="40">₹</text><text x="600" y="134" font-size="30">₹</text></g>',
+  Technology:'<g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"><rect x="600" y="52" width="100" height="100" rx="14"/><rect x="628" y="80" width="44" height="44" rx="6" fill="#fff" fill-opacity=".25"/><path d="M620 52v-18M650 52v-18M680 52v-18M620 152v18M650 152v18M680 152v18M600 72h-18M600 102h-18M600 132h-18M700 72h18M700 102h18M700 132h18"/></g>'
+};
+function storyArt(cat){
+  const p = ART_PAL[cat] || ART_PAL.Business, ic = ART_ICON[cat] || ART_ICON.Business;
+  return '<svg viewBox="0 0 800 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(cat) + ' illustration"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + p[0] + '"/><stop offset="1" stop-color="' + p[1] + '"/></linearGradient></defs><rect width="800" height="190" fill="url(#sg)"/><circle cx="90" cy="40" r="120" fill="#fff" fill-opacity=".07"/><circle cx="330" cy="200" r="110" fill="#fff" fill-opacity=".06"/>' + ic + '</svg>';
+}
+function rich(t){ return esc(t).replace(/General background:/g, '<span class="sd-bg">Background</span>'); }
+
 function openStory(id, refresh){
   currentStoryId = id;
   const s = findStory(id);
@@ -1208,6 +1236,8 @@ function openStory(id, refresh){
        </div>`
     : '';
 
+  const sumText = (LANG === 'hi' && s.hi) ? (s.hi.summary || s.hi.dek || '') : (s.summary || s.dek || '');
+  const summaryHTML = sumText ? `<div class="sd-summary"><div class="sd-summary-label">${L('In short')}</div><div class="sd-summary-text">${rich(sumText)}</div></div>` : '';
   document.getElementById('story-panel').innerHTML = `
     <div class="sd-head">
       <div class="sd-head-left">
@@ -1221,6 +1251,7 @@ function openStory(id, refresh){
       </button>
     </div>
     <div class="sd-body">
+      <div class="sd-hero">${storyArt(s.category)}</div>
       <span class="sd-tag">${esc(s.category)}</span>
       <div class="sd-headline">${esc(tr(s,'headline'))}</div>
       <div class="sd-meta">
@@ -1230,26 +1261,28 @@ function openStory(id, refresh){
       </div>
 
       ${connectionHTML}
-
+      ${summaryHTML}
+      <div class="sd-grid">
       <div class="sd-section">
         <div class="sd-section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>${L('What happened')}</div>
-        <div class="sd-section-text">${esc(tr(s,'whatHappened'))}</div>
+        <div class="sd-section-text">${rich(tr(s,'whatHappened'))}</div>
       </div>
       <div class="sd-section">
         <div class="sd-section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>${L('Why it happened')}</div>
-        <div class="sd-section-text">${esc(tr(s,'why'))}</div>
+        <div class="sd-section-text">${rich(tr(s,'why'))}</div>
       </div>
       <div class="sd-section">
         <div class="sd-section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>${L('Why it matters')}</div>
-        <div class="sd-section-text">${esc(tr(s,'matters'))}</div>
+        <div class="sd-section-text">${rich(tr(s,'matters'))}</div>
+      </div>
+      <div class="sd-section">
+        <div class="sd-section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${L('What happens next')}</div>
+        <div class="sd-section-text">${rich(tr(s,'next'))}</div>
+      </div>
       </div>
       <div class="sd-section">
         <div class="sd-section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 010 7.75"/></svg>${L("Who's affected")}</div>
         <div class="sd-affected-grid">${s.affected.map(a=>`<span class="sd-affected-pill">${esc(a)}</span>`).join('')}</div>
-      </div>
-      <div class="sd-section">
-        <div class="sd-section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${L('What happens next')}</div>
-        <div class="sd-section-text">${esc(tr(s,'next'))}</div>
       </div>
       <div class="sd-section">
         <div class="sd-section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/></svg>Key concepts</div>
@@ -1262,6 +1295,7 @@ function openStory(id, refresh){
         <div class="sd-sources">${sourcesHTML(s)}</div>
         <div class="ai-note">AI explanations can be wrong. Check the original source. For education, not investment advice.</div>
       </div>
+
 
       <div class="ask-box">
         <div class="ask-box-title">

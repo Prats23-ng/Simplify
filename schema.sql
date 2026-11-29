@@ -283,3 +283,20 @@ create policy "market_notes_admin_update" on public.market_notes
 create policy "market_notes_admin_delete" on public.market_notes
   for delete to authenticated using (exists (select 1 from public.admins a where a.user_id = (select auth.uid())));
 -- Inserts come only from the daily market-note job using the service key.
+
+
+-- ============================================================
+-- Added: richer story detail (summary + longer answers). Safe to run more than once.
+-- ============================================================
+alter table public.stories_live add column if not exists summary text not null default '';
+alter table public.stories_live drop constraint if exists stories_live_summary_check;
+alter table public.stories_live add constraint stories_live_summary_check check (char_length(summary) <= 1500);
+alter table public.stories_live drop constraint if exists stories_live_what_happened_check;
+alter table public.stories_live add constraint stories_live_what_happened_check check (char_length(what_happened) <= 2500);
+alter table public.stories_live drop constraint if exists stories_live_why_check;
+alter table public.stories_live add constraint stories_live_why_check check (char_length(why) <= 2500);
+alter table public.stories_live drop constraint if exists stories_live_matters_check;
+alter table public.stories_live add constraint stories_live_matters_check check (char_length(matters) <= 2500);
+alter table public.stories_live drop constraint if exists stories_live_next_text_check;
+alter table public.stories_live add constraint stories_live_next_text_check check (char_length(next_text) <= 2000);
+-- (marker: stories_live_summary)

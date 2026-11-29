@@ -83,12 +83,14 @@ const PROMPT = [
   'You are given ONE news item: a headline and the publisher\'s short snippet. Draft a plain-language explainer.',
   'Rules:',
   '- Facts about the event must come only from the headline and snippet. Never invent numbers, names, quotes or dates.',
-  '- If the snippet does not say why it happened or what comes next, write one general-knowledge sentence starting with "General background:" instead of guessing specifics, or say the source does not say.',
+  '- Give real depth: explain HOW and WHY in plain words (for example how a rate move reaches loans, savings, prices or jobs). Sentences about this wider picture may use well-established general knowledge, but each must start with "General background:" and must contain no specific figures, names or dates that are not in the headline or snippet.',
+  '- Never write "the source does not say". If the snippet is thin, fill the gap with labelled general background and keep it short.',
+  '- The summary is a 4-5 sentence overview of the whole story for someone who reads nothing else. The four sections below it add detail and must not simply repeat the summary.',
   '- Write in English even if the source is in another language.',
   '- Plain words, no jargon without a short explanation. No investment, tax or legal advice. Do not tell anyone to buy or sell.',
   '- Do not copy sentences from the snippet; paraphrase.',
   'Return ONLY JSON with these keys: headline (max 90 chars, plain), dek (one sentence, max 160 chars), category (one of: ' + CATEGORIES.join(', ') + '),',
-  'tags (1-3 of: ' + TAGS.join(', ') + '), whatHappened (max 320 chars), why (max 320 chars), matters (max 320 chars), next (max 260 chars),',
+  'tags (1-3 of: ' + TAGS.join(', ') + '), summary (4-5 sentences, 400-650 chars), whatHappened (3-5 sentences, max 800 chars), why (3-5 sentences, max 800 chars), matters (3-5 sentences, max 800 chars), next (3-4 sentences, max 700 chars),',
   'affected (3-5 short groups of people or sectors), concepts (0-3 of: ' + CONCEPTS.join(', ') + '; only if truly relevant), skip (true if the item is not business, economy, markets, policy or technology news).',
 ].join('\n');
 
@@ -126,16 +128,16 @@ const HI_PROMPT = [
   'Translate the given English news explainer into simple, natural Hindi (Devanagari) for readers who are new to finance.',
   'Rules: keep every fact and number exactly as in the English (write numbers with digits 0-9, keep % and currency symbols). Do not add, remove or soften any fact.',
   'Keep common finance terms people actually say in English in Roman letters (for example repo rate, RBI, SEBI, Nifty, Sensex, GDP, IPO, FII). Short, clear sentences.',
-  'Return ONLY JSON with keys: headline, dek, whatHappened, why, matters, next (same meaning as the English fields).',
+  'Return ONLY JSON with keys: headline, dek, summary, whatHappened, why, matters, next (same meaning as the English fields).',
 ].join('\n');
 const nums = t => (String(t).replace(/,/g, '').match(/\d+(?:\.\d+)?/g) || []);
 
 async function translateHi(row) {
-  const src = { headline: row.headline, dek: row.dek, whatHappened: row.what_happened, why: row.why, matters: row.matters, next: row.next_text };
+  const src = { headline: row.headline, dek: row.dek, summary: row.summary || '', whatHappened: row.what_happened, why: row.why, matters: row.matters, next: row.next_text };
   const body = {
     systemInstruction: { parts: [{ text: HI_PROMPT }] },
     contents: [{ role: 'user', parts: [{ text: JSON.stringify(src) }] }],
-    generationConfig: { temperature: 0.2, maxOutputTokens: 3000, responseMimeType: 'application/json' },
+    generationConfig: { temperature: 0.2, maxOutputTokens: 6000, responseMimeType: 'application/json' },
   };
   for (let attempt = 0; attempt < 3 + MODELS.length; attempt++) {
     MODEL = MODELS[modelIdx];
@@ -148,7 +150,7 @@ async function translateHi(row) {
     const d = await r.json();
     const parts = d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts;
     const t = JSON.parse((parts ? parts.map(p => p.text || '').join('') : '').replace(/^```json\s*|\s*```$/g, ''));
-    const hi = { headline: str(t.headline, 300), dek: str(t.dek, 600), whatHappened: str(t.whatHappened, 1500), why: str(t.why, 1500), matters: str(t.matters, 1500), next: str(t.next, 1200) };
+    const hi = { headline: str(t.headline, 300), dek: str(t.dek, 600), summary: str(t.summary, 2200), whatHappened: str(t.whatHappened, 3500), why: str(t.why, 3500), matters: str(t.matters, 3500), next: str(t.next, 3000) };
     if (!hi.headline || !hi.whatHappened || !hi.matters) throw new Error('incomplete translation');
     // every number in the Hindi must exist in the English, so a translation can never introduce a new figure
     const en = nums(Object.values(src).join(' ')).join(' ');
@@ -160,7 +162,7 @@ async function translateHi(row) {
 }
 
 async function backfillHindi() {
-  const r = await sb('stories_live?select=id,headline,dek,what_happened,why,matters,next_text&hi=is.null&status=in.(draft,approved)&order=date.desc&limit=12');
+  const r = await sb('stories_live?select=id,headline,dek,summary,what_happened,why,matters,next_text&hi=is.null&status=in.(draft,approved)&order=date.desc&limit=12');
   if (!r.ok) { console.log('Hindi backfill skipped (run the latest schema.sql?):', r.status); return; }
   const rows = await r.json();
   let ok = 0, bad = 0;
@@ -210,7 +212,7 @@ async function backfillHindi() {
         category: CATEGORIES.includes(d.category) ? d.category : 'Business',
         tags: pick(d.tags, TAGS, 3), headline: str(d.headline || it.title, 300), dek: str(d.dek, 600),
         read_mins: 3, relevance: "In today's top stories",
-        what_happened: str(d.whatHappened, 1200), why: str(d.why, 1200), matters: str(d.matters, 1200), next_text: str(d.next, 1000),
+        summary: str(d.summary, 1500), what_happened: str(d.whatHappened, 2500), why: str(d.why, 2500), matters: str(d.matters, 2500), next_text: str(d.next, 2000),
         affected: (Array.isArray(d.affected) ? d.affected : []).map(x => str(x, 60)).filter(Boolean).slice(0, 6),
         concepts: pick(d.concepts, CONCEPTS, 3),
         source_name: it.feed, source_url: it.link, published_at: new Date(it.ts).toISOString(),

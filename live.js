@@ -5,7 +5,7 @@
   function toStory(r){
     return {
       id: String(r.id), date: String(r.date).slice(0, 10), category: r.category || 'Business',
-      tags: r.tags || [], headline: r.headline, dek: r.dek || '', readMins: r.read_mins || 3,
+      tags: r.tags || [], headline: r.headline, dek: r.dek || '', summary: r.summary || '', readMins: r.read_mins || 3,
       relevance: r.relevance || "In today's top stories",
       whatHappened: r.what_happened || '', why: r.why || '', matters: r.matters || '', next: r.next_text || '',
       affected: r.affected || [], concepts: r.concepts || [],

@@ -94,20 +94,20 @@
     var c = el('div', { class: 'card' });
     var srcLine = el('div', { class: 'src' }, [document.createTextNode((r.source_name || 'Source') + ' · ' + r.date + ' · '), el('a', { href: r.source_url, target: '_blank', rel: 'noopener noreferrer', text: 'Open original ↗' })]);
     var raw = el('div', { class: 'raw', text: 'Source text the AI saw: ' + (r.raw_title || '') });
-    var f = { headline: text(r.headline), dek: text(r.dek), what: area(r.what_happened), why: area(r.why), matters: area(r.matters), next: area(r.next_text),
+    var f = { headline: text(r.headline), dek: text(r.dek), summary: area(r.summary), what: area(r.what_happened), why: area(r.why), matters: area(r.matters), next: area(r.next_text),
       affected: text((r.affected || []).join(', ')), concepts: text((r.concepts || []).join(', ')) };
     var h = r.hi || {};
-    f.hi = { headline: text(h.headline), dek: text(h.dek), whatHappened: area(h.whatHappened), why: area(h.why), matters: area(h.matters), next: area(h.next) };
+    f.hi = { headline: text(h.headline), dek: text(h.dek), summary: area(h.summary), whatHappened: area(h.whatHappened), why: area(h.why), matters: area(h.matters), next: area(h.next) };
     var cat = el('select'); CATS.forEach(function(x){ var o = el('option', { value: x, text: x }); if(x === r.category) o.selected = true; cat.appendChild(o); });
     var tagsBox = el('div', { class: 'tags' });
     var tagInputs = TAGS.map(function(t){ var i = el('input', { type: 'checkbox', value: t }); i.checked = (r.tags || []).indexOf(t) > -1; tagsBox.appendChild(el('label', {}, [i, document.createTextNode(t)])); return i; });
-    [srcLine, raw, field('Headline', f.headline), field('One-line summary', f.dek), field('Category', cat), field('Tags', tagsBox),
+    [srcLine, raw, field('Headline', f.headline), field('One-line summary', f.dek), field('Summary (4-5 lines, shown first)', f.summary), field('Category', cat), field('Tags', tagsBox),
      field('What happened', f.what), field('Why it happened', f.why), field('Why it matters', f.matters), field('What happens next', f.next),
      field('Who is affected (comma separated)', f.affected),
      field('Concepts (comma separated, allowed: ' + CONCEPTS.join(', ') + ')', f.concepts)].forEach(function(n){ c.appendChild(n); });
     var hd = el('details', { class: 'hi-box' }, [el('summary', { text: 'Hindi version' + (r.hi ? ' (drafted)' : ' (not drafted yet, it is added on the next daily run)') }),
       el('div', { class: 'hint', text: 'Check meaning and numbers against the English. Clear all fields to hide Hindi for this story.' }),
-      field('Headline (Hindi)', f.hi.headline), field('One-line summary (Hindi)', f.hi.dek), field('What happened (Hindi)', f.hi.whatHappened), field('Why it happened (Hindi)', f.hi.why),
+      field('Headline (Hindi)', f.hi.headline), field('One-line summary (Hindi)', f.hi.dek), field('Summary (Hindi)', f.hi.summary), field('What happened (Hindi)', f.hi.whatHappened), field('Why it happened (Hindi)', f.hi.why),
       field('Why it matters (Hindi)', f.hi.matters), field('What happens next (Hindi)', f.hi.next)]);
     c.appendChild(hd);
 
@@ -137,7 +137,7 @@
   function save(r, status, btn, f, cat, tagInputs, c){
     var tags = tagInputs.filter(function(i){ return i.checked; }).map(function(i){ return i.value; });
     var body = {
-      status: status, headline: f.headline.value.trim(), dek: f.dek.value.trim(), category: cat.value, tags: tags,
+      status: status, headline: f.headline.value.trim(), dek: f.dek.value.trim(), summary: f.summary.value.trim(), category: cat.value, tags: tags,
       what_happened: f.what.value.trim(), why: f.why.value.trim(), matters: f.matters.value.trim(), next_text: f.next.value.trim(),
       affected: list(f.affected.value).slice(0, 6), concepts: list(f.concepts.value, CONCEPTS).slice(0, 3),
       reviewed_by: uid, reviewed_at: new Date().toISOString()
