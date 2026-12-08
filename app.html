@@ -1300,7 +1300,7 @@ function openStory(id, refresh){
        </div>`
     : '';
 
-  const sumText = (LANG === 'hi' && s.hi) ? (s.hi.summary || s.hi.dek || '') : (s.summary || s.dek || '');
+  const sumText = (LANG === 'hi' && s.hi) ? (s.hi.summary || s.hi.dek || '') : (s.summary && s.summary.length > 500 ? s.summary : [s.dek, s.whatHappened, s.why, s.matters].filter(Boolean).join(' '));
   const summaryHTML = sumText ? `<div class="sd-summary"><div class="sd-summary-label">${L('In short')}</div><div class="sd-summary-text">${rich(sumText)}</div></div>` : '';
   document.getElementById('story-panel').innerHTML = `
     <div class="sd-head">

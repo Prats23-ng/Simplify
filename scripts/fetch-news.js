@@ -177,6 +177,34 @@ async function backfillHindi() {
   console.log('HINDI translated=' + ok + ' failed=' + bad);
 }
 
+async function backfillSummary() {
+  const r = await sb('stories_live?select=id,headline,dek,what_happened,why,matters,next_text&summary=eq.&status=in.(draft,approved)&order=date.desc&limit=12');
+  if (!r.ok) { console.log('Summary backfill skipped (run the latest schema.sql?):', r.status); return; }
+  const rows = await r.json();
+  let ok = 0, bad = 0;
+  for (const row of rows) {
+    try {
+      const sys = 'Write a plain-language overview of ONE news story as 7-9 sentences (900-1200 characters) for someone who reads nothing else. Use ONLY the facts in the fields given; never invent numbers, names or dates. You may add explanation of how and why things work if each such sentence starts with "General background:" and has no new specific figures. No advice to buy or sell. Return ONLY JSON: {"summary": "..."}';
+      const body = { systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: JSON.stringify(row) }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 2000, responseMimeType: 'application/json' } };
+      let d = null;
+      for (let t = 0; t < 3 && !d; t++) {
+        const g = await timed('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(MODELS[modelIdx]) + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GEMINI_KEY }, body: JSON.stringify(body) }, 30000);
+        if (g.status === 429 || g.status >= 500) { await sleep(20000 * (t + 1)); continue; }
+        if (!g.ok) throw new Error('gemini ' + g.status);
+        const j = await g.json();
+        const parts = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
+        d = JSON.parse((parts ? parts.map(p => p.text || '').join('') : '').replace(/^```json\s*|\s*```$/g, ''));
+      }
+      const summary = str(d && d.summary, 1500);
+      if (summary.length < 300) throw new Error('summary too short');
+      const u = await sb('stories_live?id=eq.' + encodeURIComponent(row.id), { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ summary }) });
+      if (u.ok) ok++; else { bad++; console.log('summary save failed', u.status); }
+    } catch (e) { bad++; console.log('summary failed:', row.headline.slice(0, 50), '-', e.message); }
+    await sleep(5000);
+  }
+  console.log('SUMMARY filled=' + ok + ' failed=' + bad);
+}
+
 (async function main() {
   if (!SUPABASE_URL || !SERVICE_KEY || !GEMINI_KEY) { console.error('Missing SUPABASE_URL, SUPABASE_SERVICE_KEY or GEMINI_API_KEY'); process.exit(1); }
 
@@ -225,6 +253,7 @@ async function backfillHindi() {
     } catch (e) { failed++; console.log('failed:', it.title.slice(0, 60), '-', e.message); }
     await sleep(5000);   // stay inside the free-tier requests-per-minute limit
   }
+  try { await backfillSummary(); } catch (e) { console.log('Summary backfill error:', e.message); }
   try { await backfillHindi(); } catch (e) { console.log('Hindi backfill error:', e.message); }
   console.log('DONE drafted=' + saved + ' skipped=' + skipped + ' failed=' + failed);
 })();
